@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- `docs/prior-art.md`. The comparison with other tools is in `README.md`.
+
 ## [0.1.0]
 
 The first version.

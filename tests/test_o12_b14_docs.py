@@ -64,7 +64,6 @@ def test_o12_b14_documents_exist_and_links_resolve() -> None:
         "docs/method.md",
         "docs/rules.md",
         "docs/collector-setup.md",
-        "docs/prior-art.md",
         "LICENSE",
     ):
         assert f"]({linked})" in readme, f"README.md does not link {linked}"
