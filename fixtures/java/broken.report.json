@@ -1,0 +1,78 @@
+{
+  "schema": "tracegap-report/v1",
+  "tool": {
+    "name": "tracegap",
+    "version": "0.1.0"
+  },
+  "input": {
+    "files": 1,
+    "spans": 9,
+    "duplicate_spans": 0,
+    "unparsed_lines": 0,
+    "traces": 6,
+    "sampled": false
+  },
+  "limits": {
+    "max_orphan_pct": 5,
+    "min_consumers": 1
+  },
+  "destinations": [
+    {
+      "system": "aws_sqs",
+      "destination": "orders",
+      "produced": 3,
+      "consumed": 3,
+      "polls": 0,
+      "classes": {
+        "connected": 0,
+        "linked": 0,
+        "linked_unseen": 0,
+        "orphan": 3,
+        "internal": 0
+      },
+      "orphan_pct": 100,
+      "confirmed_breaks": 3,
+      "breaks": [
+        {
+          "message_id": "2cc02973-e837-0878-1137-c8ade94445c3",
+          "producer_trace_id": "e33945a1d45b8f7244ff695a76ebe4e3",
+          "producer_span_id": "e5e52d7dd2521872",
+          "consumer_trace_id": "8e483d0cec0d671f8ab2c0273b2913cb",
+          "consumer_span_id": "dd5339e89eccb431"
+        },
+        {
+          "message_id": "cf788d8e-3251-e88e-e155-1872efabe44e",
+          "producer_trace_id": "c78f6f162edb69ad7a1ad0e3ae6285a7",
+          "producer_span_id": "2711b0c5553a39f0",
+          "consumer_trace_id": "a08f800c6546a23fc586fb42701a705b",
+          "consumer_span_id": "b302f7ecdc47678b"
+        },
+        {
+          "message_id": "bbaf9c8b-2f24-fd66-40f0-d3d3d061d8fd",
+          "producer_trace_id": "f949918a6cf61f4b86fe3eb68c932529",
+          "producer_span_id": "dba3203dee85ddb2",
+          "consumer_trace_id": "c89528c47b96bcb11c8dd46825b6fe0b",
+          "consumer_span_id": "75080647fba16662"
+        }
+      ],
+      "suppressed": false,
+      "over_limit": true,
+      "sdks": {
+        "produce": [
+          "java io.opentelemetry.aws-sdk-2.2"
+        ],
+        "consume": [
+          "python opentelemetry.instrumentation.botocore.sqs"
+        ]
+      },
+      "causes": [
+        "xray-header-only",
+        "receive-without-process"
+      ]
+    }
+  ],
+  "unplaced": {
+    "messaging_spans_without_destination": 0
+  },
+  "status": "over_limit"
+}

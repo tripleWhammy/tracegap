@@ -1,0 +1,18 @@
+# The repository's About box. The owner copies these into the repository settings by hand.
+repository:
+  name: tracegap
+  description: >-
+    Find where OpenTelemetry trace context is lost at message queues and streams (SQS, SNS,
+    Kafka, Kinesis, EventBridge), from OTLP files.
+  homepage: https://github.com/tripleWhammy/tracegap
+  topics:
+    - opentelemetry
+    - distributed-tracing
+    - context-propagation
+    - otlp
+    - messaging
+    - aws-sqs
+    - kafka
+    - observability
+    - cli
+    - golang

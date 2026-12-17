@@ -1,0 +1,18 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+  exclusions:
+    rules:
+      - path: ^tests/
+        linters: [errcheck]
+      # The determinism test renders the same report twice on purpose.
+      - path: ^tests/go/markdown/
+        linters: [staticcheck]
+        text: "^SA4000:"

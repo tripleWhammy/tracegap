@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use tracegap in your work, please cite it as below."
+type: software
+title: tracegap
+abstract: >-
+  A command-line tool that reads OpenTelemetry trace data from OTLP JSON files and reports, per
+  messaging destination (SQS, SNS, Kafka, Kinesis, EventBridge), how many consumer spans are
+  connected to their producer, linked to it, or orphaned, with the likely causes.
+authors:
+  - name: The tracegap contributors
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/tripleWhammy/tracegap"
+url: "https://github.com/tripleWhammy/tracegap"
+keywords:
+  - opentelemetry
+  - distributed-tracing
+  - context-propagation
+  - messaging
+  - otlp

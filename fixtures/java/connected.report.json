@@ -1,0 +1,53 @@
+{
+  "schema": "tracegap-report/v1",
+  "tool": {
+    "name": "tracegap",
+    "version": "0.1.0"
+  },
+  "input": {
+    "files": 1,
+    "spans": 9,
+    "duplicate_spans": 0,
+    "unparsed_lines": 0,
+    "traces": 3,
+    "sampled": false
+  },
+  "limits": {
+    "max_orphan_pct": 5,
+    "min_consumers": 1
+  },
+  "destinations": [
+    {
+      "system": "aws_sqs",
+      "destination": "orders",
+      "produced": 3,
+      "consumed": 3,
+      "polls": 0,
+      "classes": {
+        "connected": 3,
+        "linked": 0,
+        "linked_unseen": 0,
+        "orphan": 0,
+        "internal": 0
+      },
+      "orphan_pct": 0,
+      "confirmed_breaks": 0,
+      "breaks": [],
+      "suppressed": false,
+      "over_limit": false,
+      "sdks": {
+        "produce": [
+          "java io.opentelemetry.aws-sdk-2.2"
+        ],
+        "consume": [
+          "java io.opentelemetry.aws-sdk-2.2"
+        ]
+      },
+      "causes": []
+    }
+  ],
+  "unplaced": {
+    "messaging_spans_without_destination": 0
+  },
+  "status": "ok"
+}

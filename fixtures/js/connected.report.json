@@ -1,0 +1,77 @@
+{
+  "schema": "tracegap-report/v1",
+  "tool": {
+    "name": "tracegap",
+    "version": "0.1.0"
+  },
+  "input": {
+    "files": 1,
+    "spans": 9,
+    "duplicate_spans": 0,
+    "unparsed_lines": 0,
+    "traces": 6,
+    "sampled": false
+  },
+  "limits": {
+    "max_orphan_pct": 5,
+    "min_consumers": 1
+  },
+  "destinations": [
+    {
+      "system": "aws_sns",
+      "destination": "order-events",
+      "produced": 3,
+      "consumed": 0,
+      "polls": 0,
+      "classes": {
+        "connected": 0,
+        "linked": 0,
+        "linked_unseen": 0,
+        "orphan": 0,
+        "internal": 0
+      },
+      "orphan_pct": null,
+      "confirmed_breaks": 0,
+      "breaks": [],
+      "suppressed": true,
+      "over_limit": false,
+      "sdks": {
+        "produce": [
+          "nodejs instrumentation-aws-sdk"
+        ],
+        "consume": []
+      },
+      "causes": []
+    },
+    {
+      "system": "aws_sqs",
+      "destination": "shipping-queue",
+      "produced": 0,
+      "consumed": 3,
+      "polls": 0,
+      "classes": {
+        "connected": 0,
+        "linked": 3,
+        "linked_unseen": 0,
+        "orphan": 0,
+        "internal": 0
+      },
+      "orphan_pct": 0,
+      "confirmed_breaks": 0,
+      "breaks": [],
+      "suppressed": false,
+      "over_limit": false,
+      "sdks": {
+        "produce": [],
+        "consume": [
+          "nodejs instrumentation-aws-sdk"
+        ]
+      },
+      "causes": []
+    }
+  ],
+  "unplaced": {
+    "messaging_spans_without_destination": 0
+  },
+  "status": "ok"
+}

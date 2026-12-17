@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tripleWhammy/tracegap/schema/report-v1.json",
+  "title": "tracegap-report/v1",
+  "description": "The report tracegap scan writes with --format json. Every member is required and no other member is allowed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tool", "input", "limits", "destinations", "unplaced", "status"],
+  "properties": {
+    "schema": {"const": "tracegap-report/v1"},
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "tracegap"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "spans", "duplicate_spans", "unparsed_lines", "traces", "sampled"],
+      "properties": {
+        "files": {"$ref": "#/$defs/count", "description": "Inputs read; standard input counts as one."},
+        "spans": {"$ref": "#/$defs/count", "description": "Distinct spans."},
+        "duplicate_spans": {"$ref": "#/$defs/count", "description": "Spans dropped because a span with the same trace and span id came earlier."},
+        "unparsed_lines": {"$ref": "#/$defs/count", "description": "Documents (lines) that did not parse and were skipped."},
+        "traces": {"$ref": "#/$defs/count", "description": "Distinct trace ids."},
+        "sampled": {"type": "boolean", "description": "True when a span's trace state carries a sampling threshold."}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_orphan_pct", "min_consumers"],
+      "properties": {
+        "max_orphan_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "Null when no limit was given."},
+        "min_consumers": {"$ref": "#/$defs/count"}
+      }
+    },
+    "destinations": {
+      "type": "array",
+      "description": "Sorted by system, then destination.",
+      "items": {"$ref": "#/$defs/destination"}
+    },
+    "unplaced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["messaging_spans_without_destination"],
+      "properties": {
+        "messaging_spans_without_destination": {"$ref": "#/$defs/count", "description": "Hops of the listed destinations named unknown."}
+      }
+    },
+    "status": {"enum": ["ok", "over_limit"]}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "names": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "trace_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "span_id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "destination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system", "destination", "produced", "consumed", "polls", "classes", "orphan_pct",
+        "confirmed_breaks", "breaks", "suppressed", "over_limit", "sdks", "causes"
+      ],
+      "properties": {
+        "system": {"enum": ["aws_sqs", "aws_sns", "kafka", "aws_kinesis", "aws_eventbridge"]},
+        "destination": {"type": "string", "minLength": 1, "description": "\"unknown\" when the spans name none."},
+        "produced": {"$ref": "#/$defs/count"},
+        "consumed": {"$ref": "#/$defs/count", "description": "Counted consumers, of every class."},
+        "polls": {"$ref": "#/$defs/count", "description": "Receives that returned no message; not consumers."},
+        "classes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["connected", "linked", "linked_unseen", "orphan", "internal"],
+          "properties": {
+            "connected": {"$ref": "#/$defs/count"},
+            "linked": {"$ref": "#/$defs/count"},
+            "linked_unseen": {"$ref": "#/$defs/count"},
+            "orphan": {"$ref": "#/$defs/count"},
+            "internal": {"$ref": "#/$defs/count"}
+          }
+        },
+        "orphan_pct": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "orphan / (connected + linked + linked_unseen + orphan) as a percentage with one decimal. Null when suppressed or when that sum is 0."
+        },
+        "confirmed_breaks": {"$ref": "#/$defs/count", "description": "All confirmed breaks, also those not listed."},
+        "breaks": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["message_id", "producer_trace_id", "producer_span_id", "consumer_trace_id", "consumer_span_id"],
+            "properties": {
+              "message_id": {"type": "string", "minLength": 1},
+              "producer_trace_id": {"$ref": "#/$defs/trace_id"},
+              "producer_span_id": {"$ref": "#/$defs/span_id"},
+              "consumer_trace_id": {"$ref": "#/$defs/trace_id"},
+              "consumer_span_id": {"$ref": "#/$defs/span_id"}
+            }
+          }
+        },
+        "suppressed": {"type": "boolean", "description": "True when consumed is below limits.min_consumers."},
+        "over_limit": {"type": "boolean"},
+        "sdks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["produce", "consume"],
+          "properties": {
+            "produce": {"$ref": "#/$defs/names"},
+            "consume": {"$ref": "#/$defs/names"}
+          }
+        },
+        "causes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "producer-headers-only", "xray-header-only", "sns-to-sqs-envelope", "lambda-batch-no-links",
+              "receive-without-process", "no-producer-seen", "destination-unknown", "unexplained"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
